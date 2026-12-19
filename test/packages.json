@@ -2,7 +2,8 @@
     {
         "name": "aptdaemon-data",
         "path": "/aptdaemon-data.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "data files for clients"
     },
     {
@@ -16,7 +17,8 @@
     {
         "name": "dmz-cursor-theme",
         "path": "/dmz-cursor-theme.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Style neutral, scalable cursor theme"
     },
     {
@@ -36,13 +38,15 @@
     {
         "name": "geocode-glib-common",
         "path": "/geocode-glib-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "icons for the geocode-glib library"
     },
     {
         "name": "gir1.2-accountsservice-1.0",
         "path": "/gir1.2-accountsservice-1.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection data for AccountService"
     },
     {
@@ -73,7 +77,8 @@
     {
         "name": "gir1.2-gdesktopenums-3.0",
         "path": "/gir1.2-gdesktopenums-3.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection for GSettings desktop-wide schemas"
     },
     {
@@ -87,7 +92,8 @@
     {
         "name": "gir1.2-geoclue-2.0",
         "path": "/gir1.2-geoclue-2.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "convenience library to interact with geoinformation service (introspection)"
     },
     {
@@ -144,7 +150,8 @@
     {
         "name": "gir1.2-graphene-1.0",
         "path": "/gir1.2-graphene-1.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library of graphic data types (introspection files)"
     },
     {
@@ -192,7 +199,8 @@
     {
         "name": "gir1.2-nm-1.0",
         "path": "/gir1.2-nm-1.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection data for the libnm library"
     },
     {
@@ -208,31 +216,36 @@
     {
         "name": "gir1.2-polkit-1.0",
         "path": "/gir1.2-polkit-1.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection data for polkit"
     },
     {
         "name": "gir1.2-snapd-2",
         "path": "/gir1.2-snapd-2.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Typelib file for libsnapd-glib1"
     },
     {
         "name": "gir1.2-soup-3.0",
         "path": "/gir1.2-soup-3.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection data for the libsoup HTTP library"
     },
     {
         "name": "gir1.2-upowerglib-1.0",
         "path": "/gir1.2-upowerglib-1.0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection data for upower"
     },
     {
         "name": "gir1.2-vte-2.91",
         "path": "/gir1.2-vte-2.91.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject introspection data for the VTE library (GTK 3 version)"
     },
     {
@@ -256,13 +269,15 @@
     {
         "name": "gnome-bluetooth-3-common",
         "path": "/gnome-bluetooth-3-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GNOME Bluetooth 3 common files"
     },
     {
         "name": "gnome-control-center-data",
         "path": "/gnome-control-center-data.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "configuration applets for GNOME - data files"
     },
     {
@@ -301,13 +316,15 @@
     {
         "name": "gnome-desktop3-data",
         "path": "/gnome-desktop3-data.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Common files for GNOME desktop apps"
     },
     {
         "name": "gnome-menus",
         "path": "/gnome-menus.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GNOME implementation of the freedesktop menu specification"
     },
     {
@@ -340,13 +357,15 @@
     {
         "name": "gnome-session-common",
         "path": "/gnome-session-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GNOME Session Manager - common files"
     },
     {
         "name": "gnome-settings-daemon-common",
         "path": "/gnome-settings-daemon-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "daemon handling the GNOME session settings - common files"
     },
     {
@@ -365,7 +384,8 @@
     {
         "name": "gnome-shell-common",
         "path": "/gnome-shell-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "common files for the GNOME graphical shell"
     },
     {
@@ -424,13 +444,15 @@
     {
         "name": "gstreamer1.0-packagekit",
         "path": "/gstreamer1.0-packagekit.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GStreamer plugin to install codecs using PackageKit"
     },
     {
         "name": "gstreamer1.0-plugins-base-apps",
         "path": "/gstreamer1.0-plugins-base-apps.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GStreamer helper programs from the \"base\" set"
     },
     {
@@ -451,7 +473,8 @@
     {
         "name": "gvfs-common",
         "path": "/gvfs-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "userspace virtual filesystem - common data files"
     },
     {
@@ -485,13 +508,15 @@
     {
         "name": "heif-gdk-pixbuf",
         "path": "/heif-gdk-pixbuf.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "HEIF and AVIF file format decoder and encoder - gdk-pixbuf loader"
     },
     {
         "name": "heif-thumbnailer",
         "path": "/heif-thumbnailer.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "HEIF and AVIF file format decoder and encoder - thumbnailer"
     },
     {
@@ -506,19 +531,22 @@
     {
         "name": "libatk-adaptor",
         "path": "/libatk-adaptor.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "AT-SPI 2 toolkit bridge"
     },
     {
         "name": "libcanberra-gtk3-0",
         "path": "/libcanberra-gtk3-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GTK+ 3.0 helper for playing widget event sounds with libcanberra"
     },
     {
         "name": "libcdio-cdda2t64",
         "path": "/libcdio-cdda2t64.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library to read and control digital audio CDs"
     },
     {
@@ -532,19 +560,22 @@
     {
         "name": "libcolord-gtk4-1t64",
         "path": "/libcolord-gtk4-1t64.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GTK4 convenience library for interacting with colord"
     },
     {
         "name": "libcue2",
         "path": "/libcue2.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "CUE Sheet Parser Library"
     },
     {
         "name": "libdee-1.0-4",
         "path": "/libdee-1.0-4.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Model to synchronize multiple instances over DBus - shared lib"
     },
     {
@@ -558,13 +589,15 @@
     {
         "name": "libexempi8",
         "path": "/libexempi8.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library to parse XMP metadata (Library)"
     },
     {
         "name": "libgck-2-2",
         "path": "/libgck-2-2.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Glib wrapper library for PKCS#11 - runtime"
     },
     {
@@ -578,7 +611,8 @@
     {
         "name": "libgdm1",
         "path": "/libgdm1.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GNOME Display Manager (shared library)"
     },
     {
@@ -592,7 +626,8 @@
     {
         "name": "libgexiv2-0.16-4",
         "path": "/libgexiv2-0.16-4.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GObject-based wrapper around the Exiv2 library"
     },
     {
@@ -606,13 +641,15 @@
     {
         "name": "libglycin-gtk4-2-0",
         "path": "/libglycin-gtk4-2-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "sandboxed image loaders for GNOME"
     },
     {
         "name": "libgnome-autoar-0-0",
         "path": "/libgnome-autoar-0-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Archives integration support for GNOME"
     },
     {
@@ -658,7 +695,8 @@
     {
         "name": "libgnome-qr-4-0",
         "path": "/libgnome-qr-4-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Utility library for QR Codes - runtime files"
     },
     {
@@ -680,7 +718,8 @@
     {
         "name": "libgoa-1.0-common",
         "path": "/libgoa-1.0-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library for GNOME Online Accounts - common files"
     },
     {
@@ -705,13 +744,15 @@
     {
         "name": "libgsf-1-common",
         "path": "/libgsf-1-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Structured File Library - common files"
     },
     {
         "name": "libgsound0t64",
         "path": "/libgsound0t64.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "small library for playing system sounds"
     },
     {
@@ -725,7 +766,8 @@
     {
         "name": "libgtop2-common",
         "path": "/libgtop2-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "gtop system monitoring library (common)"
     },
     {
@@ -740,49 +782,57 @@
     {
         "name": "libgweather-4-common",
         "path": "/libgweather-4-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "GWeather common files"
     },
     {
         "name": "libgxps2t64",
         "path": "/libgxps2t64.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "handling and rendering XPS documents (library)"
     },
     {
         "name": "libhandy-1-0",
         "path": "/libhandy-1-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Library with GTK widgets for mobile phones"
     },
     {
         "name": "libical3t64",
         "path": "/libical3t64.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "iCalendar library implementation in C (runtime)"
     },
     {
         "name": "libinsights1",
         "path": "/libinsights1.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Ubuntu metrics reporting service - shared lib"
     },
     {
         "name": "libjavascriptcoregtk-4.1-0",
         "path": "/libjavascriptcoregtk-4.1-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "JavaScript engine library from WebKitGTK"
     },
     {
         "name": "libjavascriptcoregtk-6.0-1",
         "path": "/libjavascriptcoregtk-6.0-1.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "JavaScript engine library from WebKitGTK"
     },
     {
         "name": "libjxl-gdk-pixbuf",
         "path": "/libjxl-gdk-pixbuf.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "JPEG XL Plugin for gdk-pixbuf"
     },
     {
@@ -796,13 +846,15 @@
     {
         "name": "libmalcontent-common",
         "path": "/libmalcontent-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library for parental control of applications"
     },
     {
         "name": "libmozjs-140-0",
         "path": "/libmozjs-140-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "SpiderMonkey JavaScript library"
     },
     {
@@ -826,13 +878,15 @@
     {
         "name": "libnautilus-extension4",
         "path": "/libnautilus-extension4.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "libraries for nautilus components - runtime version"
     },
     {
         "name": "libnma-common",
         "path": "/libnma-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "NetworkManager GUI library - translations"
     },
     {
@@ -848,31 +902,36 @@
     {
         "name": "libportal-gtk4-1",
         "path": "/libportal-gtk4-1.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Flatpak portal library for GTK 4 GUIs"
     },
     {
         "name": "libportal1",
         "path": "/libportal1.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Flatpak portal library - non-GUI part"
     },
     {
         "name": "librest-1.0-0",
         "path": "/librest-1.0-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "REST service access library"
     },
     {
         "name": "libtinysparql-3.0-0",
         "path": "/libtinysparql-3.0-0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "metadata database, indexer and search tool - library"
     },
     {
         "name": "libtotem-plparser-common",
         "path": "/libtotem-plparser-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Totem Playlist Parser library - common files"
     },
     {
@@ -894,7 +953,8 @@
     {
         "name": "libunity-scopes-json-def-desktop",
         "path": "/libunity-scopes-json-def-desktop.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "binding to get places into the launcher - desktop def file"
     },
     {
@@ -926,7 +986,8 @@
     {
         "name": "libwhoopsie-preferences0",
         "path": "/libwhoopsie-preferences0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Ubuntu error tracker submission settings - shared library"
     },
     {
@@ -947,19 +1008,22 @@
     {
         "name": "mutter-common-bin",
         "path": "/mutter-common-bin.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "shared programs for the Mutter window manager"
     },
     {
         "name": "mutter-common",
         "path": "/mutter-common.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "shared files for the Mutter window manager"
     },
     {
         "name": "nautilus-data",
         "path": "/nautilus-data.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "data files for nautilus"
     },
     {
@@ -1006,13 +1070,15 @@
     {
         "name": "python3-autocommand",
         "path": "/python3-autocommand.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library to generate argparse parsers from function signatures"
     },
     {
         "name": "python3-defer",
         "path": "/python3-defer.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Small framework for asynchronous programming (Python 3)"
     },
     {
@@ -1027,7 +1093,8 @@
     {
         "name": "python3-jaraco.context",
         "path": "/python3-jaraco.context.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "jaraco contextlib extensions"
     },
     {
@@ -1041,7 +1108,8 @@
     {
         "name": "python3-more-itertools",
         "path": "/python3-more-itertools.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "library with routines for operating on iterables, beyond itertools (Python 3)"
     },
     {
@@ -1059,13 +1127,15 @@
     {
         "name": "python3-typeguard",
         "path": "/python3-typeguard.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Run-time type checker for Python"
     },
     {
         "name": "tecla",
         "path": "/tecla.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "keyboard layout viewer for the GNOME desktop"
     },
     {
@@ -1079,7 +1149,8 @@
     {
         "name": "ubuntu-advantage-desktop-daemon",
         "path": "/ubuntu-advantage-desktop-daemon.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Daemon to allow access to ubuntu-advantage via D-Bus"
     },
     {
@@ -1172,7 +1243,8 @@
     {
         "name": "ubuntu-wallpapers-stonking",
         "path": "/ubuntu-wallpapers-stonking.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Ubuntu 26.10 Wallpapers"
     },
     {
@@ -1210,7 +1282,8 @@
     {
         "name": "webp-pixbuf-loader",
         "path": "/webp-pixbuf-loader.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "WebP Image format GdkPixbuf loader"
     },
     {
@@ -1234,25 +1307,29 @@
     {
         "name": "xdg-terminal-exec",
         "path": "/xdg-terminal-exec.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "user default terminal execution utility"
     },
     {
         "name": "xdg-user-dirs-gtk",
         "path": "/xdg-user-dirs-gtk.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "tool to manage well known user directories (Gtk extension)"
     },
     {
         "name": "yaru-theme-gnome-shell",
         "path": "/yaru-theme-gnome-shell.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Yaru GNOME Shell desktop theme from the Ubuntu Community"
     },
     {
         "name": "libutempter0",
         "path": "/libutempter0.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "privileged helper for utmp/wtmp updates (runtime)"
     },
     {
@@ -1266,13 +1343,15 @@
     {
         "name": "libqt5x11extras5",
         "path": "/libqt5x11extras5.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "Qt 5 X11 extras"
     },
     {
         "name": "vlc-bin",
         "path": "/vlc-bin.package",
-        "deps": [],
+        "deps": [
+        ],
         "description": "binaries from VLC"
     },
     {
@@ -1291,5 +1370,12 @@
             "vlc-plugin-qt"
         ],
         "description": "multimedia player and streamer"
+    },
+    {
+        "name": "packages",
+        "path": "/packages.package",
+        "deps": [
+        ],
+        "description": ""
     }
 ]

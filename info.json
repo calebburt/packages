@@ -1,0 +1,3 @@
+{
+    "bin": [{"target": "packages", "name": "packages"}, {"target": "pkgbuild", "name": "pkgbuild"}]
+}
