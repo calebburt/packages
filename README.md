@@ -30,7 +30,11 @@ make pkgbuild
 ./packages autoremove [--system]
 ./packages setup
 ./packages setup --system
+./packages --root /mnt/target setup --system
+./packages --root /mnt/target install-system <package_name>
 ```
+
+`--root <path>` is only supported for system commands (`install-system`, `remove-system`, `list-system`, `setup --system`, `autoremove --system`) and installs into that root using the normal system layout.
 
 Set the package index base URL with `PACKAGES_SERVER` (defaults to `http://localhost:8000`).
 The index is expected at `$PACKAGES_SERVER/packages.json`.

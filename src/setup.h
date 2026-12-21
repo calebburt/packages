@@ -3,6 +3,6 @@
 
 #include <stdbool.h>
 
-int setup_run(bool system);
+int setup_run(bool system, const char *root);
 
 #endif

@@ -11,7 +11,7 @@
 
 static void usage(void) {
     fprintf(stderr,
-        "Usage: packages <command> [args]\n"
+        "Usage: packages [--root <path>] <command> [args]\n"
         "Commands:\n"
         "  install <package_name>         Install a package for the current user\n"
         "  install-system <package_name>  Install a package system-wide\n"
@@ -23,6 +23,8 @@ static void usage(void) {
         "  list-system                    List installed system packages\n"
         "  list-all                       List all available and installed packages\n"
         "  setup [--system]               Create install dirs and configure PATH\n"
+        "Options:\n"
+        "  --root <path>                  Install under an alternate root (system commands only)\n"
         "Environment:\n"
         "  PACKAGES_SERVER                Package index base URL (default: http://localhost:8000)\n");
 }
@@ -37,9 +39,9 @@ static int cmd_list(const char *server) {
     return 0;
 }
 
-static int cmd_list_installed(bool system) {
+static int cmd_list_installed(bool system, const char *root) {
     Paths p;
-    config_get_paths(&p);
+    config_get_paths(&p, root);
     const char *dir = system ? p.system_install_dir : p.user_install_dir;
 
     DIR *d = opendir(dir);
@@ -56,17 +58,17 @@ static int cmd_list_installed(bool system) {
     return 0;
 }
 
-static int cmd_list_all(const char *server) {
+static int cmd_list_all(const char *server, const char *root) {
     int rc = cmd_list(server);
     puts("--- installed (user) ---");
-    cmd_list_installed(false);
+    cmd_list_installed(false, root);
     puts("--- installed (system) ---");
-    cmd_list_installed(true);
+    cmd_list_installed(true, root);
     return rc;
 }
 
-static int cmd_install(const char *server, const char *name, bool system) {
-    if (system && !config_is_admin()) {
+static int cmd_install(const char *server, const char *name, bool system, const char *root) {
+    if (system && !root && !config_is_admin()) {
         pk_warn("system install requested but not running as root; continuing anyway");
     }
 
@@ -80,24 +82,24 @@ static int cmd_install(const char *server, const char *name, bool system) {
         return 1;
     }
 
-    int rc = install_package(pkg, &list, system);
+    int rc = install_package(pkg, &list, system, root);
     pk_packagelist_free(&list);
     return rc == 0 ? 0 : 1;
 }
 
-static int cmd_remove(const char *server, const char *name, bool system) {
+static int cmd_remove(const char *server, const char *name, bool system, const char *root) {
     (void)server;
     PackageList list;
     pk_packagelist_init(&list);
-    int rc = remove_package(name, &list, system);
+    int rc = remove_package(name, &list, system, root);
     pk_packagelist_free(&list);
     return rc == 0 ? 0 : 1;
 }
 
-static int cmd_autoremove(const char *server, bool system) {
+static int cmd_autoremove(const char *server, bool system, const char *root) {
     PackageList list;
     if (repo_load_package_list(server, &list) != 0) return 1;
-    int rc = autoremove_packages(&list, system);
+    int rc = autoremove_packages(&list, system, root);
     pk_packagelist_free(&list);
     return rc == 0 ? 0 : 1;
 }
@@ -110,78 +112,122 @@ static bool is_installed_system(const Paths *p) {
     return pk_is_dir(p->system_install_dir) && pk_is_dir(p->system_bin_dir);
 }
 
-static void maybe_warn_setup(void) {
+static void maybe_warn_setup(const char *root) {
     Paths p;
-    config_get_paths(&p);
+    config_get_paths(&p, root);
     if (!is_installed_user(&p)) {
         pk_warn("user package directories are not set up (run: packages setup)");
     }
 }
 
+static bool is_system_command(const char *cmd) {
+    return strcmp(cmd, "install-system") == 0 ||
+           strcmp(cmd, "remove-system") == 0 ||
+           strcmp(cmd, "list-system") == 0 ||
+           strcmp(cmd, "listsystem") == 0 ||
+           (strcmp(cmd, "setup") == 0) ||
+           strcmp(cmd, "autoremove") == 0;
+}
+
 int main(int argc, char **argv) {
-    if (argc < 2) {
+    const char *root = NULL;
+    char *args[128];
+    int nargs = 0;
+
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "--root") == 0) {
+            if (i + 1 >= argc) {
+                fprintf(stderr, "Missing value for --root\n");
+                return 1;
+            }
+            root = argv[++i];
+        } else if (strncmp(argv[i], "--root=", 7) == 0) {
+            root = argv[i] + 7;
+        } else {
+            if (nargs < (int)(sizeof(args) / sizeof(args[0])) - 1) args[nargs++] = argv[i];
+        }
+    }
+    args[nargs] = NULL;
+
+    if (nargs < 1) {
         usage();
+        return 1;
+    }
+
+    const char *cmd = args[0];
+    if (root && *root && !is_system_command(cmd)) {
+        fprintf(stderr, "--root can only be used with system commands (install-system, remove-system, setup --system, autoremove --system, list-system)\n");
         return 1;
     }
 
     const char *server = config_default_server();
     int rc = 0;
 
-    if (strcmp(argv[1], "list") == 0) {
-        maybe_warn_setup();
+    if (strcmp(cmd, "list") == 0) {
+        maybe_warn_setup(root);
         rc = cmd_list(server);
-    } else if (strcmp(argv[1], "list-installed") == 0) {
-        rc = cmd_list_installed(false);
-    } else if (strcmp(argv[1], "list-system") == 0 || strcmp(argv[1], "listsystem") == 0) {
-        rc = cmd_list_installed(true);
-    } else if (strcmp(argv[1], "list-all") == 0) {
-        maybe_warn_setup();
-        rc = cmd_list_all(server);
-    } else if (strcmp(argv[1], "install") == 0) {
-        if (argc < 3) {
+    } else if (strcmp(cmd, "list-installed") == 0) {
+        rc = cmd_list_installed(false, root);
+    } else if (strcmp(cmd, "list-system") == 0 || strcmp(cmd, "listsystem") == 0) {
+        rc = cmd_list_installed(true, root);
+    } else if (strcmp(cmd, "list-all") == 0) {
+        maybe_warn_setup(root);
+        rc = cmd_list_all(server, root);
+    } else if (strcmp(cmd, "install") == 0) {
+        if (nargs < 2) {
             fprintf(stderr, "Usage: packages install <package_name>\n");
             rc = 1;
         } else {
-            maybe_warn_setup();
-            rc = cmd_install(server, argv[2], false);
+            maybe_warn_setup(root);
+            rc = cmd_install(server, args[1], false, root);
         }
-    } else if (strcmp(argv[1], "install-system") == 0) {
-        if (argc < 3) {
+    } else if (strcmp(cmd, "install-system") == 0) {
+        if (nargs < 2) {
             fprintf(stderr, "Usage: packages install-system <package_name>\n");
             rc = 1;
         } else {
             Paths p;
-            config_get_paths(&p);
+            config_get_paths(&p, root);
             if (!is_installed_system(&p)) {
                 pk_warn("system package directories are not set up (run: sudo packages setup --system)");
             }
-            rc = cmd_install(server, argv[2], true);
+            rc = cmd_install(server, args[1], true, root);
         }
-    } else if (strcmp(argv[1], "remove") == 0) {
-        if (argc < 3) {
+    } else if (strcmp(cmd, "remove") == 0) {
+        if (nargs < 2) {
             fprintf(stderr, "Usage: packages remove <package_name>\n");
             rc = 1;
         } else {
-            rc = cmd_remove(server, argv[2], false);
+            rc = cmd_remove(server, args[1], false, root);
         }
-    } else if (strcmp(argv[1], "remove-system") == 0) {
-        if (argc < 3) {
+    } else if (strcmp(cmd, "remove-system") == 0) {
+        if (nargs < 2) {
             fprintf(stderr, "Usage: packages remove-system <package_name>\n");
             rc = 1;
         } else {
-            rc = cmd_remove(server, argv[2], true);
+            rc = cmd_remove(server, args[1], true, root);
         }
-    } else if (strcmp(argv[1], "autoremove") == 0) {
-        bool system = (argc > 2 && (strcmp(argv[2], "--system") == 0 || strcmp(argv[2], "-s") == 0));
-        rc = cmd_autoremove(server, system);
-    } else if (strcmp(argv[1], "setup") == 0) {
-        bool system = (argc > 2 && (strcmp(argv[2], "--system") == 0 || strcmp(argv[2], "-s") == 0));
-        rc = setup_run(system);
-    } else if (strcmp(argv[1], "--help") == 0 || strcmp(argv[1], "-h") == 0) {
+    } else if (strcmp(cmd, "autoremove") == 0) {
+        bool system = (nargs > 1 && (strcmp(args[1], "--system") == 0 || strcmp(args[1], "-s") == 0));
+        if (root && !system) {
+            fprintf(stderr, "--root can only be used with system commands (use --system)\n");
+            rc = 1;
+        } else {
+            rc = cmd_autoremove(server, system, root);
+        }
+    } else if (strcmp(cmd, "setup") == 0) {
+        bool system = (nargs > 1 && (strcmp(args[1], "--system") == 0 || strcmp(args[1], "-s") == 0));
+        if (root && !system) {
+            fprintf(stderr, "--root can only be used with system commands (use --system)\n");
+            rc = 1;
+        } else {
+            rc = setup_run(system, root);
+        }
+    } else if (strcmp(cmd, "--help") == 0 || strcmp(cmd, "-h") == 0) {
         usage();
         rc = 0;
     } else {
-        fprintf(stderr, "Unknown command: %s\n", argv[1]);
+        fprintf(stderr, "Unknown command: %s\n", cmd);
         usage();
         rc = 1;
     }

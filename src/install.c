@@ -174,9 +174,9 @@ static int rm_rf(const char *path) {
     return rc;
 }
 
-static int install_one(const Package *pkg, bool system) {
+static int install_one(const Package *pkg, bool system, const char *root) {
     Paths paths;
-    config_get_paths(&paths);
+    config_get_paths(&paths, root);
 
     const char *install_dir = system ? paths.system_install_dir : paths.user_install_dir;
     const char *bin_dir = system ? paths.system_bin_dir : paths.user_bin_dir;
@@ -263,27 +263,27 @@ static int install_one(const Package *pkg, bool system) {
     return result;
 }
 
-int install_package(const Package *pkg, const PackageList *all, bool system) {
+int install_package(const Package *pkg, const PackageList *all, bool system, const char *root) {
     PackageList resolved;
     if (repo_resolve_dependencies(all, pkg, &resolved) != 0) return -1;
 
     int rc = 0;
     for (size_t i = 0; i < resolved.count; i++) {
-        if (install_one(&resolved.items[i], system) != 0) {
+        if (install_one(&resolved.items[i], system, root) != 0) {
             rc = -1;
             break;
         }
         bool explicit = (strcmp(resolved.items[i].name, pkg->name) == 0);
-        (void)state_mark_installed(system, resolved.items[i].name, explicit);
+        (void)state_mark_installed(system, root, resolved.items[i].name, explicit);
     }
 
     pk_packagelist_free(&resolved);
     return rc;
 }
 
-static int remove_one(const char *name, bool system) {
+static int remove_one(const char *name, bool system, const char *root) {
     Paths paths;
-    config_get_paths(&paths);
+    config_get_paths(&paths, root);
     const char *install_dir = system ? paths.system_install_dir : paths.user_install_dir;
     const char *bin_dir = system ? paths.system_bin_dir : paths.user_bin_dir;
     const char *lib_dir = system ? paths.system_lib_dir : paths.user_lib_dir;
@@ -316,19 +316,19 @@ static int remove_one(const char *name, bool system) {
         return -1;
     }
     free(package_path);
-    (void)state_unmark(system, name);
+    (void)state_unmark(system, root, name);
     pk_info("Removed %s", name);
     return 0;
 }
 
-int remove_package(const char *name, const PackageList *all, bool system) {
+int remove_package(const char *name, const PackageList *all, bool system, const char *root) {
     (void)all;
-    return remove_one(name, system);
+    return remove_one(name, system, root);
 }
 
-int autoremove_packages(const PackageList *all, bool system) {
+int autoremove_packages(const PackageList *all, bool system, const char *root) {
     InstalledList installed;
-    if (state_load(system, &installed) != 0) return -1;
+    if (state_load(system, root, &installed) != 0) return -1;
 
     bool *needed = calloc(installed.count, sizeof(*needed));
     bool *visited = calloc(installed.count, sizeof(*visited));
@@ -366,7 +366,7 @@ int autoremove_packages(const PackageList *all, bool system) {
     size_t removed = 0;
     for (size_t i = 0; i < installed.count; i++) {
         if (!needed[i]) {
-            if (remove_one(installed.items[i].name, system) == 0) removed++;
+            if (remove_one(installed.items[i].name, system, root) == 0) removed++;
             else rc = -1;
         }
     }

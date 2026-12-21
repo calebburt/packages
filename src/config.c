@@ -31,7 +31,29 @@ static void set_home_path(char *dst, size_t dst_size, const char *suffix) {
     memcpy(dst + nh, suffix, ns + 1);
 }
 
-void config_get_paths(Paths *p) {
+static void join_under_root(char *dst, size_t dst_size, const char *root, const char *suffix) {
+    size_t nr = strlen(root);
+    size_t ns = strlen(suffix);
+    if (nr == 0) pk_die("root path is empty");
+    if (nr + ns + 2 >= dst_size) pk_die("path too long");
+
+    memcpy(dst, root, nr);
+    size_t off = nr;
+    while (off > 1 && dst[off - 1] == '/') off--;
+    dst[off] = '\0';
+
+    const char *s = suffix;
+    if (*s == '/' && off > 0 && dst[off - 1] == '/') s++;
+    if (*s != '/' && (off == 0 || dst[off - 1] != '/')) {
+        dst[off++] = '/';
+        dst[off] = '\0';
+    }
+    size_t ns2 = strlen(s);
+    if (off + ns2 >= dst_size) pk_die("path too long");
+    memcpy(dst + off, s, ns2 + 1);
+}
+
+static void set_default_paths(Paths *p) {
     memset(p, 0, sizeof(*p));
 #if defined(_WIN32)
     const char *userprofile = getenv("USERPROFILE");
@@ -64,6 +86,23 @@ void config_get_paths(Paths *p) {
     set_path(p->system_bin_dir, sizeof(p->system_bin_dir), "/usr/local/bin/");
     set_path(p->system_lib_dir, sizeof(p->system_lib_dir), "/usr/local/lib/packages/");
 #endif
+}
+
+void config_get_paths(Paths *p, const char *root) {
+    set_default_paths(p);
+    if (!root || !*root) return;
+
+    Paths rooted;
+    memset(&rooted, 0, sizeof(rooted));
+    join_under_root(rooted.system_install_dir, sizeof(rooted.system_install_dir), root, p->system_install_dir);
+    join_under_root(rooted.system_bin_dir, sizeof(rooted.system_bin_dir), root, p->system_bin_dir);
+    join_under_root(rooted.system_lib_dir, sizeof(rooted.system_lib_dir), root, p->system_lib_dir);
+
+    join_under_root(rooted.user_install_dir, sizeof(rooted.user_install_dir), root, p->user_install_dir);
+    join_under_root(rooted.user_bin_dir, sizeof(rooted.user_bin_dir), root, p->user_bin_dir);
+    join_under_root(rooted.user_lib_dir, sizeof(rooted.user_lib_dir), root, p->user_lib_dir);
+
+    *p = rooted;
 }
 
 bool config_is_admin(void) {

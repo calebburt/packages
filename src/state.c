@@ -6,11 +6,11 @@
 #include <stdio.h>
 #include <string.h>
 
-char *state_db_path(bool system) {
+char *state_db_path(bool system, const char *root) {
     Paths p;
-    config_get_paths(&p);
-    const char *root = system ? p.system_install_dir : p.user_install_dir;
-    return pk_path_join2(root, ".installed.json");
+    config_get_paths(&p, root);
+    const char *dir = system ? p.system_install_dir : p.user_install_dir;
+    return pk_path_join2(dir, ".installed.json");
 }
 
 void state_free(InstalledList *list) {
@@ -48,27 +48,27 @@ static int state_push(InstalledList *list, const char *name, bool explicit) {
     return 0;
 }
 
-int state_load(bool system, InstalledList *out) {
+int state_load(bool system, const char *root, InstalledList *out) {
     out->items = NULL;
     out->count = 0;
     out->cap = 0;
 
-    char *path = state_db_path(system);
+    char *path = state_db_path(system, root);
     size_t len = 0;
     char *text = pk_read_file(path, &len);
     free(path);
     if (!text) return 0;
 
     char err[128];
-    JsonValue *root = json_parse(text, err, sizeof(err));
+    JsonValue *root_json = json_parse(text, err, sizeof(err));
     free(text);
-    if (!root || !json_is_array(root)) {
-        if (root) json_free(root);
+    if (!root_json || !json_is_array(root_json)) {
+        if (root_json) json_free(root_json);
         return 0;
     }
 
-    for (size_t i = 0; i < root->as.array.count; i++) {
-        const JsonValue *obj = root->as.array.items[i];
+    for (size_t i = 0; i < root_json->as.array.count; i++) {
+        const JsonValue *obj = root_json->as.array.items[i];
         if (!json_is_object(obj)) continue;
         const char *name = json_string(json_object_get(obj, "name"));
         if (!name) continue;
@@ -77,7 +77,7 @@ int state_load(bool system, InstalledList *out) {
         (void)state_push(out, name, explicit);
     }
 
-    json_free(root);
+    json_free(root_json);
     return 0;
 }
 
@@ -106,8 +106,8 @@ static char *json_escape_local(const char *s) {
     return out;
 }
 
-int state_save(bool system, const InstalledList *list) {
-    char *path = state_db_path(system);
+int state_save(bool system, const char *root, const InstalledList *list) {
+    char *path = state_db_path(system, root);
     FILE *f = fopen(path, "wb");
     if (!f) {
         pk_warn("failed to write state: %s", path);
@@ -128,26 +128,26 @@ int state_save(bool system, const InstalledList *list) {
     return rc == 0 ? 0 : -1;
 }
 
-int state_mark_installed(bool system, const char *name, bool explicit) {
+int state_mark_installed(bool system, const char *root, const char *name, bool explicit) {
     InstalledList list;
-    if (state_load(system, &list) != 0) return -1;
+    if (state_load(system, root, &list) != 0) return -1;
     for (size_t i = 0; i < list.count; i++) {
         if (strcmp(list.items[i].name, name) == 0) {
             if (explicit) list.items[i].explicit = true;
-            int rc = state_save(system, &list);
+            int rc = state_save(system, root, &list);
             state_free(&list);
             return rc;
         }
     }
     int rc = state_push(&list, name, explicit);
-    if (rc == 0) rc = state_save(system, &list);
+    if (rc == 0) rc = state_save(system, root, &list);
     state_free(&list);
     return rc;
 }
 
-int state_unmark(bool system, const char *name) {
+int state_unmark(bool system, const char *root, const char *name) {
     InstalledList list;
-    if (state_load(system, &list) != 0) return -1;
+    if (state_load(system, root, &list) != 0) return -1;
     size_t w = 0;
     for (size_t i = 0; i < list.count; i++) {
         if (strcmp(list.items[i].name, name) == 0) continue;
@@ -155,7 +155,7 @@ int state_unmark(bool system, const char *name) {
         w++;
     }
     list.count = w;
-    int rc = state_save(system, &list);
+    int rc = state_save(system, root, &list);
     state_free(&list);
     return rc;
 }
