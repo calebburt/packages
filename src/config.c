@@ -75,16 +75,16 @@ static void set_default_paths(Paths *p) {
     set_home_path(p->user_lib_dir, sizeof(p->user_lib_dir), "/Library/Packages/lib/");
 
     set_path(p->system_install_dir, sizeof(p->system_install_dir), "/packages/");
-    set_path(p->system_bin_dir, sizeof(p->system_bin_dir), "/usr/local/bin/");
-    set_path(p->system_lib_dir, sizeof(p->system_lib_dir), "/usr/local/lib/packages/");
+    set_path(p->system_bin_dir, sizeof(p->system_bin_dir), "/usr/bin/");
+    set_path(p->system_lib_dir, sizeof(p->system_lib_dir), "/usr/lib/packages/");
 #else
     set_home_path(p->user_install_dir, sizeof(p->user_install_dir), "/.packages/");
     set_home_path(p->user_bin_dir, sizeof(p->user_bin_dir), "/.local/bin/");
     set_home_path(p->user_lib_dir, sizeof(p->user_lib_dir), "/.local/lib/packages/");
 
     set_path(p->system_install_dir, sizeof(p->system_install_dir), "/packages/");
-    set_path(p->system_bin_dir, sizeof(p->system_bin_dir), "/usr/local/bin/");
-    set_path(p->system_lib_dir, sizeof(p->system_lib_dir), "/usr/local/lib/packages/");
+    set_path(p->system_bin_dir, sizeof(p->system_bin_dir), "/usr/bin/");
+    set_path(p->system_lib_dir, sizeof(p->system_lib_dir), "/usr/lib/packages/");
 #endif
 }
 
